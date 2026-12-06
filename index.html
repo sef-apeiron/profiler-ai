@@ -35,7 +35,22 @@ h2{font-size:26px;margin:0 0 18px;border-bottom:2px solid var(--g);padding-botto
 table{width:100%;border-collapse:collapse}
 td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{width:200px;color:var(--g2);font-weight:600}
 .dl{background:linear-gradient(135deg,#1d3a2f,#16231e);border:1px solid var(--g);border-radius:14px;padding:34px 24px;text-align:center}
-.shot{width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+
+
+.shot{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}
+.gallery{column-count:2;column-gap:18px}
+.gallery figure{margin:0 0 18px;break-inside:avoid;display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gallery img{width:100%;height:auto;display:block;background:#0b0c0d}
+.gallery figcaption{padding:12px 16px 14px}
+.gallery figcaption b{display:block;font-size:16px;margin-bottom:2px}
+.gallery figcaption span{display:block;color:var(--mut);font-size:14px}
+.gal{display:block;cursor:zoom-in}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:8px}
+.by{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px;letter-spacing:2px}
+.by img{height:34px;width:auto}
+@media(max-width:700px){.gallery{column-count:1}}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0;color:var(--mut);font-size:14px;text-align:center}
 body.de [data-l=en],body.en [data-l=de]{display:none !important}
 </style>
@@ -43,7 +58,8 @@ body.de [data-l=en],body.en [data-l=de]{display:none !important}
 <body class="de">
 <header><div class="wrap top">
   <div class="logo">Profiler <span>AI</span></div>
-  <div class="lang"><button id="bde" class="on">DE</button> <button id="ben">EN</button></div>
+  <div style="display:flex;align-items:center;gap:18px"><div class="by"><span data-l="de">ENTWICKELT VON</span><span data-l="en">DEVELOPED BY</span><img src="images/seftech-logo.png" alt="SEFtech"></div>
+  <div class="lang"><button id="bde" class="on">DE</button> <button id="ben">EN</button></div></div>
 </div></header>
 
 <main class="wrap">
@@ -57,32 +73,30 @@ body.de [data-l=en],body.en [data-l=de]{display:none !important}
 </div>
 
 <section>
-  <svg class="shot" viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,Arial">
-   <rect width="700" height="300" rx="10" fill="#0b120f"/><rect width="700" height="30" rx="10" fill="#14201c"/><rect y="20" width="700" height="10" fill="#14201c"/>
-   <circle cx="16" cy="15" r="4.5" fill="#33715B"/><text x="30" y="19" font-size="11" fill="#cfe6dc" font-weight="bold">PROFILER AI  Sound Assistant</text>
-   <rect x="18" y="42" width="470" height="30" rx="5" fill="#1a2823" stroke="#33715B"/><text x="30" y="62" font-size="11" fill="#e6f2ec">Band / Song:  Five Finger Death Punch</text>
-   <rect x="498" y="42" width="90" height="30" rx="5" fill="#33715B"/><text x="543" y="62" font-size="11" fill="#fff" text-anchor="middle" font-weight="bold">Sound laden</text>
-   <rect x="598" y="42" width="84" height="30" rx="5" fill="#1a2823" stroke="#33715B"/><text x="640" y="62" font-size="10" fill="#cfe6dc" text-anchor="middle">Speichern</text>
-   <text x="18" y="96" font-size="9" fill="#7fc7a8" letter-spacing="1.5">SIGNALKETTE / SIGNAL CHAIN</text>
-   <g font-size="9" text-anchor="middle">
-    <rect x="18" y="104" width="62" height="54" rx="6" fill="#1a2823" stroke="#3a4a43"/><text x="49" y="135" fill="#cfe6dc" font-weight="bold">Input</text>
-    <rect x="94" y="104" width="78" height="54" rx="6" fill="#2a2412" stroke="#c9a227"/><text x="133" y="126" fill="#f0d878" font-weight="bold">Boost</text><text x="133" y="142" fill="#bba24c" font-size="8">Green Scream</text>
-    <rect x="186" y="104" width="78" height="54" rx="6" fill="#16262b" stroke="#3fa7c9"/><text x="225" y="126" fill="#9fdcf0" font-weight="bold">Gate / EQ</text><text x="225" y="142" fill="#6aa9bd" font-size="8">Studio EQ</text>
-    <rect x="278" y="96" width="132" height="70" rx="6" fill="#1d3a2f" stroke="#4fbf8f" stroke-width="1.6"/><text x="344" y="118" fill="#fff" font-weight="bold" font-size="10">Amplifier</text><text x="344" y="134" fill="#9fe0c3" font-size="8.5">Peavey 6505+</text>
-    <rect x="424" y="104" width="92" height="54" rx="6" fill="#1a2823" stroke="#4fbf8f"/><text x="470" y="126" fill="#fff" font-weight="bold">Cabinet</text><text x="470" y="142" fill="#9fe0c3" font-size="8">Mesa 4x12 · IR</text>
-    <rect x="530" y="104" width="68" height="54" rx="6" fill="#241a2b" stroke="#a66fc9"/><text x="564" y="126" fill="#dcb8f0" font-weight="bold">Delay</text>
-    <rect x="612" y="104" width="70" height="54" rx="6" fill="#241a2b" stroke="#a66fc9"/><text x="647" y="126" fill="#dcb8f0" font-weight="bold">Reverb</text>
-   </g>
-   <g stroke="#4fbf8f" stroke-width="1.4"><path d="M80 131H94M172 131H186M264 131H278M410 131H424M516 131H530M598 131H612"/></g>
-   <text x="18" y="190" font-size="9" fill="#7fc7a8" letter-spacing="1.5">RIGS</text>
-   <g font-size="9">
-    <rect x="18" y="198" width="160" height="88" rx="6" fill="#1d3a2f" stroke="#4fbf8f" stroke-width="1.6"/><text x="28" y="216" fill="#fff" font-weight="bold">Mago 6505+ Green2</text><text x="28" y="232" fill="#f0d878">★★★★★ <tspan fill="#9fe0c3">4,58</tspan></text>
-    <rect x="190" y="198" width="160" height="88" rx="6" fill="#1a2823" stroke="#3a4a43"/><text x="200" y="216" fill="#fff" font-weight="bold">TS9 6505+ CH2</text><text x="200" y="232" fill="#f0d878">★★★★★ <tspan fill="#9fe0c3">5,00</tspan></text>
-    <rect x="362" y="198" width="160" height="88" rx="6" fill="#1a2823" stroke="#3a4a43"/><text x="372" y="216" fill="#fff" font-weight="bold">Mago 6505+ Red1</text><text x="372" y="232" fill="#f0d878">★★★★☆ <tspan fill="#9fe0c3">4,21</tspan></text>
-    <rect x="534" y="198" width="148" height="88" rx="6" fill="#1a2823" stroke="#3a4a43"/><text x="544" y="216" fill="#fff" font-weight="bold">Fluff 5150III</text><text x="544" y="232" fill="#f0d878">★★★★★ <tspan fill="#9fe0c3">4,82</tspan></text>
-   </g>
-  </svg>
-  <div class="small" style="text-align:center"><span data-l="de">Schematische Darstellung der Oberfläche</span><span data-l="en">Schematic view of the interface</span></div>
+  <a href="images/gui-uebersicht.png" class="gal" data-full="images/gui-uebersicht.png" data-full-en="images/gui-overview-en.png">
+   <img class="shot" id="heroshot" src="images/gui-uebersicht.png" alt="Profiler AI Oberfläche" width="1600" height="1640" loading="eager"></a>
+  <div class="small" style="text-align:center"><span data-l="de">Die Oberfläche von Profiler AI (Screenshot mit Beispieldaten). Zum Vergrössern anklicken.</span><span data-l="en">The Profiler AI interface (screenshot with sample data). Click to enlarge.</span></div>
+</section>
+
+<section>
+  <h2><span data-l="de">Einblicke</span><span data-l="en">A closer look</span></h2>
+  <div class="gallery">
+    <figure><a href="images/gui-rig-auswahl.png" class="gal"><img src="images/gui-rig-auswahl.png" alt="" loading="lazy"></a>
+      <figcaption><b data-l="de">Rig-Auswahl</b><b data-l="en">Rig choice</b><span data-l="de">Die 4 bis 5 besten Rigs mit Sternen, Stimmen und Nähe zum Original. Ein Klick lädt das Rig auf den Kemper.</span><span data-l="en">The 4 to 5 best rigs with stars, votes and closeness to the original. One click loads the rig onto the Kemper.</span></figcaption></figure>
+    <figure><a href="images/gui-signalkette.png" class="gal"><img src="images/gui-signalkette.png" alt="" loading="lazy"></a>
+      <figcaption><b data-l="de">Signalkette</b><b data-l="en">Signal chain</b><span data-l="de">Alle Module auf einen Blick, unter jedem aktiven Effekt steht seine Bezeichnung, unter «Amplifier» der aktive Amp.</span><span data-l="en">All modules at a glance. The name of each active effect is shown below it, the active amp below "Amplifier".</span></figcaption></figure>
+    <figure><a href="images/gui-ki-recherche.png" class="gal"><img src="images/gui-ki-recherche.png" alt="" loading="lazy"></a>
+      <figcaption><b data-l="de">KI-Assistent und Recherche</b><b data-l="en">AI assistant and research</b><span data-l="de">Band und Song eintippen, die KI-App öffnet sich. Die Recherche-Karte zeigt Gitarre, Stimmung, Amp, Pedale, Cab und Quellen.</span><span data-l="en">Type band and song, your AI app opens. The research card shows guitar, tuning, amp, pedals, cab and sources.</span></figcaption></figure>
+    <figure><a href="images/gui-effekte.png" class="gal"><img src="images/gui-effekte.png" alt="" loading="lazy"></a>
+      <figcaption><b data-l="de">Effekte</b><b data-l="en">Effects</b><span data-l="de">Stomps, Mod, Delay und Reverb mit Reglern, Farbe nach Kategorie und frei wählbarem Effekt-Typ.</span><span data-l="en">Stomps, mod, delay and reverb with controls, colour by category and freely selectable effect type.</span></figcaption></figure>
+    <figure><a href="images/gui-amp-regler.png" class="gal"><img src="images/gui-amp-regler.png" alt="" loading="lazy"></a>
+      <figcaption><b data-l="de">Amp, EQ und Morph</b><b data-l="en">Amp, EQ and morph</b><span data-l="de">Alle Werte per Maus und Tastatur einstellbar, mit Undo, Redo und Morph.</span><span data-l="en">Every value adjustable by mouse and keyboard, with undo, redo and morph.</span></figcaption></figure>
+    <figure><a href="images/gui-cabinet-ir.png" class="gal"><img src="images/gui-cabinet-ir.png" alt="" loading="lazy"></a>
+      <figcaption><b data-l="de">Cabinet und IR</b><b data-l="en">Cabinet and IR</b><span data-l="de">Cab-Suche in der ganzen Rig Exchange und Prüfung von Impulsantworten (WAV).</span><span data-l="en">Cabinet search across the whole Rig Exchange and a check of impulse responses (WAV).</span></figcaption></figure>
+    <figure><a href="images/gui-speichern.png" class="gal"><img src="images/gui-speichern.png" alt="" loading="lazy" style="max-width:480px;margin:0 auto"></a>
+      <figcaption><b data-l="de">Speichern</b><b data-l="en">Save</b><span data-l="de">Ein Dialog: Favoriten oder Ordner im Rig Manager, auf Wunsch zusätzlich für die Rig Exchange vorbereiten.</span><span data-l="en">One dialog: favorites or a folder in Rig Manager, optionally prepared for the Rig Exchange.</span></figcaption></figure>
+  </div>
+  <div class="small" style="text-align:center;margin-top:10px"><span data-l="de">Alle Bilder zeigen Beispieldaten.</span><span data-l="en">All images show sample data.</span></div>
 </section>
 
 <section>
@@ -139,6 +153,7 @@ body.de [data-l=en],body.en [data-l=de]{display:none !important}
   <span data-l="en">Developed by SEFtech. KEMPER, Peavey, Mesa and other names belong to their respective owners and are used only to describe compatibility. Profiler AI is an independent program and is not affiliated with Kemper GmbH.</span>
 </div></footer>
 
+<div class="lb" id="lb"><img id="lbimg" alt=""></div>
 <script>
 // ===== Hier anpassen =====
 var GITHUB_USER = "sef-apeiron";
@@ -147,7 +162,12 @@ var GITHUB_REPO = "profiler-ai";
 var base = "https://github.com/" + GITHUB_USER + "/" + GITHUB_REPO + "/releases";
 ["dl","dl2"].forEach(function(id){ document.getElementById(id).href = base + "/latest"; });
 document.getElementById("all").href = base;
+var lb=document.getElementById("lb"), lbimg=document.getElementById("lbimg");
+document.querySelectorAll("a.gal").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var u=a.getAttribute("data-full")||a.getAttribute("href");if(document.body.className==="en"&&a.getAttribute("data-full-en"))u=a.getAttribute("data-full-en");lbimg.src=u;lb.className="lb on";});});
+lb.onclick=function(){lb.className="lb";};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.className="lb";});
 function setLang(l){
+  var hs=document.getElementById("heroshot"); if(hs) hs.src = l==="en" ? "images/gui-overview-en.png" : "images/gui-uebersicht.png";
   document.body.className = l;
   document.documentElement.lang = l;
   document.getElementById("bde").className = l==="de" ? "on" : "";
