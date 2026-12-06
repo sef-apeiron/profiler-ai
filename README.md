@@ -12,6 +12,10 @@ Die neueste Version findest du unter [Releases](../../releases/latest). / Get th
 
 Webseite / Website: https://sef-apeiron.github.io/profiler-ai/
 
+## Fehler melden / Report a bug
+
+[Neues Issue erstellen / Open an issue](../../issues/new?template=bug.yml)
+
 ## Highlights
 
 - Band/Song eingeben, KI recherchiert, die 4 bis 5 besten Rigs mit Sternen und Nähe zum Original

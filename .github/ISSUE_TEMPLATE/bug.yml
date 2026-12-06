@@ -1,0 +1,55 @@
+name: Fehler melden / Report a bug
+description: Etwas funktioniert nicht wie erwartet / Something does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke fürs Melden! Bitte fülle die Felder so genau wie möglich aus. / Thanks for reporting! Please fill in the fields as precisely as possible.
+  - type: textarea
+    id: what
+    attributes:
+      label: Was ist passiert? / What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Was hast du erwartet? / What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Schritte zum Nachstellen / Steps to reproduce
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version von Profiler AI
+      placeholder: "z. B. 1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: kemper
+    attributes:
+      label: KEMPER-Modell und Firmware / Model and firmware
+      placeholder: "z. B. Profiler Head, OS 12.x"
+  - type: input
+    id: windows
+    attributes:
+      label: Windows-Version
+      placeholder: "z. B. Windows 11 23H2"
+  - type: dropdown
+    id: ai
+    attributes:
+      label: KI-App / AI app
+      options: [Claude, ChatGPT, Gemini, Cursor, LM Studio, Andere / Other]
+  - type: textarea
+    id: log
+    attributes:
+      label: Logdatei oder Screenshot / Log file or screenshot
+      description: Letzte Zeilen der Logdatei einfügen oder ein Bild hineinziehen. Entferne persönliche Angaben. / Paste the last log lines or drag in an image. Remove personal data.
+      render: text
