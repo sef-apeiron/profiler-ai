@@ -147,6 +147,7 @@ body.de [data-l=en],body.en [data-l=de]{display:none !important}
     <h2 style="border:none;margin-bottom:8px"><span data-l="de">Jetzt herunterladen</span><span data-l="en">Download now</span></h2>
     <p style="color:var(--mut)"><span data-l="de">Immer die neueste Version über GitHub Releases.</span><span data-l="en">Always the latest version via GitHub Releases.</span></p>
     <a class="btn" id="dl2" href="#"><span data-l="de">Download für Windows</span><span data-l="en">Download for Windows</span></a>
+    <div class="small" id="cnt" style="display:none"><span data-l="de"><b id="cntn"></b> Downloads bisher (inklusive Updates)</span><span data-l="en"><b id="cntn2"></b> downloads so far (including updates)</span></div>
     <div class="small"><span data-l="de">Windows zeigt beim ersten Start evtl. eine SmartScreen-Warnung, weil das Programm nicht signiert ist: «Weitere Informationen», dann «Trotzdem ausführen».</span><span data-l="en">On first start Windows may show a SmartScreen warning because the app is unsigned: click "More info", then "Run anyway".</span></div>
   </div>
 <div class="small" style="text-align:center;margin-top:14px"><span data-l="de">Fehler gefunden? </span><span data-l="en">Found a bug? </span><a href="https://github.com/sef-apeiron/profiler-ai/issues/new?template=bug.yml" target="_blank" rel="noopener"><span data-l="de">Fehler melden</span><span data-l="en">Report a bug</span></a></div>
@@ -173,6 +174,10 @@ var GITHUB_REPO = "profiler-ai";
 var base = "https://github.com/" + GITHUB_USER + "/" + GITHUB_REPO + "/releases";
 ["dl","dl2"].forEach(function(id){ document.getElementById(id).href = base + "/latest"; });
 document.getElementById("all").href = base;
+try{ fetch("https://api.github.com/repos/"+GITHUB_USER+"/"+GITHUB_REPO+"/releases").then(function(r){return r.ok?r.json():[];}).then(function(rs){
+  var n=0; rs.forEach(function(r){ (r.assets||[]).forEach(function(a){ n+=a.download_count||0; }); });
+  if(n>0){ document.getElementById("cntn").textContent=n; document.getElementById("cntn2").textContent=n; document.getElementById("cnt").style.display="block"; }
+}).catch(function(){}); }catch(e){}
 var lb=document.getElementById("lb"), lbimg=document.getElementById("lbimg");
 document.querySelectorAll("a.gal").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var u=a.getAttribute("data-full")||a.getAttribute("href");if(document.body.className==="en"&&a.getAttribute("data-full-en"))u=a.getAttribute("data-full-en");lbimg.src=u;lb.className="lb on";});});
 lb.onclick=function(){lb.className="lb";};
