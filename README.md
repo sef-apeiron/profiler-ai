@@ -19,7 +19,7 @@ Webseite / Website: https://sef-apeiron.github.io/profiler-ai/
 ## Highlights
 
 - Band/Song eingeben, KI recherchiert, die 4 bis 5 besten Rigs mit Sternen und Nähe zum Original
-- Komplette Signalkette inklusive Effekte, alle Werte per Maus und Tastatur, Undo/Redo, Morph
+- Komplette Signalkette inklusive Effekte, alle Werte per Maus und Tastatur, Undo/Redo, Effekte per Drag and Drop umsortieren, Update per Klick
 - Amp und Cabinet getrennt, IR-Prüfung, Cab-Suche in der ganzen Rig Exchange
 - Ein Speichern-Dialog: Favoriten oder Ordner, optional für die Rig Exchange vorbereiten
 - Claude, ChatGPT, Gemini, Cursor oder LM Studio, ohne API-Schlüssel
