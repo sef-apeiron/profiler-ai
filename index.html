@@ -22,6 +22,12 @@ header{border-bottom:1px solid var(--line);background:#14201c}
 .btn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:700;padding:14px 30px;border-radius:9px;font-size:18px;border:1px solid var(--g2)}
 .btn:hover{background:#3d8a6f}
 .btn.sec{background:transparent;color:var(--g2);margin-left:10px}
+.pl{height:20px;width:auto;vertical-align:-4px;margin-right:9px}
+.btn.off{background:transparent;color:var(--mut);border:1px dashed var(--line);cursor:default;margin-left:10px}
+.btn.off:hover{background:transparent}
+.soon{display:inline-block;margin-left:10px;padding:2px 9px;border-radius:20px;background:#27382f;color:var(--g2);font-size:12px;font-weight:700;letter-spacing:.5px;vertical-align:2px}
+.plat{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}
+.plat .btn{margin:0}
 .small{font-size:13px;color:var(--mut);margin-top:12px}
 section{padding:36px 0}
 h2{font-size:26px;margin:0 0 18px;border-bottom:2px solid var(--g);padding-bottom:6px;display:inline-block}
@@ -67,9 +73,11 @@ body.de [data-l=en],body.en [data-l=de]{display:none !important}
   <h1>Profiler <span>AI</span></h1>
   <p data-l="de">Band oder Song nennen, die KI recherchiert Amp, Effekte und Cabinet, und dein KEMPER Profiler klingt in Minuten nach dem Original.</p>
   <p data-l="en">Name a band or song. The AI researches amp, effects and cabinet, and your KEMPER Profiler sounds like the original in minutes.</p>
-  <a class="btn" id="dl" href="#"><span data-l="de">Download für Windows</span><span data-l="en">Download for Windows</span></a>
-  <a class="btn sec" id="all" href="#"><span data-l="de">Alle Versionen</span><span data-l="en">All versions</span></a>
-  <div class="small"><span data-l="de">Windows · KEMPER Profiler per USB</span><span data-l="en">Windows · KEMPER Profiler via USB</span></div>
+  <div class="plat">
+  <a class="btn" id="dl" href="#"><img class="pl" src="images/logo-windows.svg" alt="" onerror="this.style.display='none'"><span data-l="de">Download für Windows</span><span data-l="en">Download for Windows</span></a>
+  <span class="btn off" title="macOS"><img class="pl" src="images/logo-apple.svg" alt="" onerror="this.style.display='none'"><span data-l="de">macOS</span><span data-l="en">macOS</span><span class="soon"><span data-l="de">bald verfügbar</span><span data-l="en">coming soon</span></span></span>
+  <a class="btn sec" id="all" href="#"><span data-l="de">Alle Versionen</span><span data-l="en">All versions</span></a></div>
+  <div class="small"><span data-l="de">Windows verfügbar · macOS in Vorbereitung · KEMPER Profiler per USB</span><span data-l="en">Windows available · macOS in preparation · KEMPER Profiler via USB</span></div>
 </div>
 
 <section>
@@ -131,7 +139,7 @@ body.de [data-l=en],body.en [data-l=de]{display:none !important}
 <section>
   <h2><span data-l="de">Installation und Systemanforderungen</span><span data-l="en">Installation and requirements</span></h2>
   <table id="req">
-    <tr><td data-l="de">Betriebssystem</td><td data-l="en">Operating system</td><td><span data-l="de">Windows 10 oder Windows 11, 64-Bit</span><span data-l="en">Windows 10 or Windows 11, 64-bit</span></td></tr>
+    <tr><td data-l="de">Betriebssystem</td><td data-l="en">Operating system</td><td><span data-l="de">Windows 10 oder Windows 11, 64-Bit. Eine Version für macOS ist in Vorbereitung und wird nachgereicht.</span><span data-l="en">Windows 10 or Windows 11, 64-bit. A macOS version is in preparation and will follow.</span></td></tr>
     <tr><td data-l="de">Arbeitsspeicher</td><td data-l="en">Memory (RAM)</td><td><span data-l="de">4 GB, empfohlen 8 GB (Richtwert)</span><span data-l="en">4 GB, 8 GB recommended (rule of thumb)</span></td></tr>
     <tr><td data-l="de">Speicherplatz</td><td data-l="en">Disk space</td><td><span data-l="de">ca. 100 MB frei (Installer rund 48 MB, installiert etwa 70 MB)</span><span data-l="en">about 100 MB free (installer about 48 MB, installed about 70 MB)</span></td></tr>
     <tr><td data-l="de">Programmfenster</td><td data-l="en">App window</td><td><span data-l="de">Microsoft Edge WebView2. Ist auf Windows 11 und aktuellem Windows 10 vorhanden, sonst richtet es der Installer ein (Internet nötig).</span><span data-l="en">Microsoft Edge WebView2. Included in Windows 11 and current Windows 10, otherwise the installer sets it up (internet needed).</span></td></tr>
@@ -146,7 +154,10 @@ body.de [data-l=en],body.en [data-l=de]{display:none !important}
   <div class="dl">
     <h2 style="border:none;margin-bottom:8px"><span data-l="de">Jetzt herunterladen</span><span data-l="en">Download now</span></h2>
     <p style="color:var(--mut)"><span data-l="de">Immer die neueste Version über GitHub Releases.</span><span data-l="en">Always the latest version via GitHub Releases.</span></p>
-    <a class="btn" id="dl2" href="#"><span data-l="de">Download für Windows</span><span data-l="en">Download for Windows</span></a>
+    <div class="plat">
+    <a class="btn" id="dl2" href="#"><img class="pl" src="images/logo-windows.svg" alt="" onerror="this.style.display='none'"><span data-l="de">Download für Windows</span><span data-l="en">Download for Windows</span></a>
+    <span class="btn off" title="macOS"><img class="pl" src="images/logo-apple.svg" alt="" onerror="this.style.display='none'"><span>macOS</span><span class="soon"><span data-l="de">bald verfügbar</span><span data-l="en">coming soon</span></span></span></div>
+    <div class="small"><span data-l="de">Die Version für Apple Mac (macOS) wird nachgereicht. Sobald sie bereitsteht, erscheint sie hier und bei den GitHub Releases.</span><span data-l="en">The version for Apple Mac (macOS) will follow. As soon as it is ready, it will appear here and in the GitHub Releases.</span></div>
     <div class="small" id="cnt" style="display:none"><span data-l="de"><b id="cntn"></b> Downloads bisher (inklusive Updates)</span><span data-l="en"><b id="cntn2"></b> downloads so far (including updates)</span></div>
     <div class="small"><span data-l="de">Windows zeigt beim ersten Start evtl. eine SmartScreen-Warnung, weil das Programm nicht signiert ist: «Weitere Informationen», dann «Trotzdem ausführen».</span><span data-l="en">On first start Windows may show a SmartScreen warning because the app is unsigned: click "More info", then "Run anyway".</span></div>
   </div>
